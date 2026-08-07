@@ -1,0 +1,20 @@
+[build]
+  functions = "netlify/functions"
+  # If your existing site already publishes from a different folder
+  # (e.g. "public", "dist", "build"), change this to match it, and copy
+  # leads-dashboard.html into that folder instead.
+  publish = "public"
+
+# Gives Meta a clean webhook URL: yoursite.com/webhook
+[[redirects]]
+  from = "/webhook"
+  to = "/.netlify/functions/webhook"
+  status = 200
+  force = true
+
+# Clean API URL for the dashboard
+[[redirects]]
+  from = "/api/leads"
+  to = "/.netlify/functions/leads"
+  status = 200
+  force = true
